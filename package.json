@@ -2,9 +2,8 @@
   "name": "welmox-finance-accounts",
   "version": "1.0.0",
   "description": "Welmox International - Finance & Accounts Management Software",
-  "main": "local-server.mjs",
   "type": "module",
   "scripts": {
-    "start": "node local-server.mjs"
+    "local": "node local-server.mjs"
   }
 }
