@@ -27,7 +27,7 @@ A lightweight, executive **White & Blue** finance, order-tracking, expense, and 
 - **Cloud Backend:** Cloudflare Workers (`src/worker.js`) + Cloudflare D1 (`migrations/0001_init.sql`)
 - **Security:** PBKDF2-SHA256 (`100,000` iterations, constant-time `timingSafeEqual`), rate-limited login, `HttpOnly; SameSite=Strict; Secure` session cookies, strict server-side role enforcement (`403 Forbidden` on Admin routes for `Staff` logins)
 - **Frontend:** Vanilla HTML/CSS/JS (`public/`)
-- **Local Mode:** `server.mjs` with AES-256-GCM encryption (`start-welmox.bat`)
+- **Local Mode:** `local-server.mjs` with AES-256-GCM encryption (`start-welmox.bat`)
 
 ---
 
@@ -36,8 +36,8 @@ A lightweight, executive **White & Blue** finance, order-tracking, expense, and 
 ```bash
 npm install
 # Optional: set initial admin password for first-time local setup
-# WELMOX_ADMIN_PASSWORD=YourStrongPassword node server.mjs
-node server.mjs
+# WELMOX_ADMIN_PASSWORD=YourStrongPassword node local-server.mjs
+node local-server.mjs
 ```
 
 Open:
