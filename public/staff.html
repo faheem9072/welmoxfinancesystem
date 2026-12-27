@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welmox International — Staff Operations Portal</title>
+  <link rel="icon" type="image/jpeg" href="/welmox-logo.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Staff Login Screen -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="/welmox-logo.jpg" alt="Welmox International Logo" class="auth-logo" />
+        <span class="badge badge-blue" style="margin-bottom:8px">Staff Operations Portal</span>
+        <h2>Welmox Staff Sign In</h2>
+        <p>“From today onwards, every rupee and every order will be tracked.”</p>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <div class="form-field">
+          <label for="loginUsername">Staff Login ID</label>
+          <input type="text" id="loginUsername" name="username" class="form-control" placeholder="Enter your Staff Login ID" autocomplete="username" required />
+        </div>
+        <div class="form-field">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" name="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+            <button type="button" class="toggle-pw-btn" id="togglePwBtn" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div class="auth-error hidden" id="loginError"></div>
+        <button type="submit" class="btn btn-primary auth-submit" id="loginSubmitBtn">Sign In to Staff Portal</button>
+      </form>
+      <div class="auth-footer-note">
+        Finance Director / Admin? <a href="/" style="color:var(--blue-700);font-weight:700;text-decoration:none">Go to Admin Finance Portal →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff Portal Shell -->
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="brand-card">
+        <img src="/welmox-logo.jpg" alt="Welmox International Logo" class="brand-logo" />
+        <div class="brand-meta">
+          <span class="brand-subtitle">Staff Operations Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Staff Navigation">
+        <button class="nav-item active" data-view="orders">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+          </span>
+          <span>Orders &amp; Dispatch</span>
+        </button>
+
+        <button class="nav-item" data-view="vouchers">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+          <span>Petty Cash &amp; Vouchers</span>
+        </button>
+
+        <button class="nav-item" data-view="problems">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span>Action Plan &amp; Issues</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div>
+            <div class="user-pill-name" id="currentUserName">Staff</div>
+            <div class="user-pill-role" id="currentUserRole">Staff</div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btnLogout" title="Sign out">Logout</button>
+        </div>
+        <div class="sidebar-section-label">Account</div>
+        <div class="sidebar-btn-grid">
+          <button class="btn btn-soft btn-sm" id="btnChangePwModal" style="grid-column:1/-1">Change My Password</button>
+          <a href="/" class="btn btn-outline btn-sm hidden" id="btnAdminPortalLink" style="grid-column:1/-1;text-align:center;text-decoration:none">← Back to Admin Portal</a>
+        </div>
+        <div class="sync-box" id="syncStatus">
+          <span class="sync-dot"></span>
+          <span id="syncText">Connected to Cloud DB</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Orders &amp; Dispatch Queue</h1>
+            <p class="motto-line">“From today onwards, every rupee and every order will be tracked.”</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline" id="quickAddVoucherBtn">+ Log Voucher / Cash</button>
+          <button class="btn btn-primary" id="quickAddOrderBtn">+ New Order</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="kpi-grid kpi-grid-4" id="staffKpis"></div>
+
+        <!-- VIEW 1: ORDERS & DISPATCH -->
+        <section class="view active" id="view-orders">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Client Orders — Production &amp; Dispatch</h2>
+                <p class="card-sub">Update production or dispatch status directly, or log a new order. All updates sync instantly to Finance.</p>
+              </div>
+              <button class="btn btn-primary" id="btnAddOrder">+ Add Order</button>
+            </div>
+
+            <div class="toolbar">
+              <input type="search" id="orderSearch" class="input-search" placeholder="Search client, order #, or notes..." />
+              <div class="inline-filters">
+                <select id="orderFilterProd" class="input-sm">
+                  <option value="all">Production: All</option>
+                  <option value="Not Started">Not Started</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Quality Check">Quality Check</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                <select id="orderFilterDisp" class="input-sm">
+                  <option value="all">Dispatch: All</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Packed">Packed</option>
+                  <option value="Dispatched">Dispatched</option>
+                  <option value="Delivered">Delivered</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Client Name</th>
+                    <th class="num-col">Order Value</th>
+                    <th class="num-col">Advance</th>
+                    <th class="num-col">Balance Due</th>
+                    <th>Production Status</th>
+                    <th>Dispatch Status</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="staffOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: PETTY CASH & DAILY VOUCHERS -->
+        <section class="view" id="view-vouchers">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Petty Cash &amp; Daily Rupee Vouchers</h2>
+                <p class="card-sub">Log same-day expenses (petrol, courier, food, local purchases) or client collections directly to the Finance ledger.</p>
+              </div>
+              <button class="btn btn-primary" id="btnAddVoucher">+ Record Voucher Entry</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Account</th>
+                    <th>Party / Purpose</th>
+                    <th>Notes / Bill #</th>
+                    <th>Submitted By</th>
+                    <th class="num-col">Amount (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="staffVouchersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ACTION PLAN & ISSUES -->
+        <section class="view" id="view-problems">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Assigned Tasks, Issues &amp; Action Plan</h2>
+                <p class="card-sub">Update progress on meeting action items or report any production / dispatch / payment bottleneck.</p>
+              </div>
+              <button class="btn btn-primary" id="btnAddProblem">+ Report Issue</button>
+            </div>
+
+            <div class="toolbar">
+              <input type="search" id="problemSearch" class="input-search" placeholder="Search issue, solution, or owner..." />
+              <select id="problemFilterStatus" class="input-sm">
+                <option value="all">Status: All</option>
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+
+            <div id="staffProblemsCards" class="problems-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop hidden no-print" id="modalBackdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container no-print" id="toastContainer"></div>
+
+  <script src="/staff.js"></script>
+</body>
+</html>

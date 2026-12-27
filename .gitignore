@@ -1,0 +1,13 @@
+# Local encrypted finance database, backups & keys (NEVER commit)
+data/
+.env
+.env.*
+
+# Cloudflare / Wrangler & Node dependencies
+.wrangler/
+node_modules/
+*.log
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db

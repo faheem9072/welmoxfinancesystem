@@ -1,0 +1,10 @@
+{
+  "name": "welmox-finance-accounts",
+  "version": "1.0.0",
+  "description": "Welmox International - Finance & Accounts Management Software",
+  "main": "server.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

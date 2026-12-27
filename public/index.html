@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welmox International — Finance & Accounts</title>
+  <link rel="icon" type="image/jpeg" href="/welmox-logo.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Secure Login Screen -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="/welmox-logo.jpg" alt="Welmox International Logo" class="auth-logo" />
+        <h2>Finance &amp; Accounts Portal</h2>
+        <p>“From today onwards, every rupee and every order will be tracked.”</p>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <div class="form-field">
+          <label for="loginUsername">Login ID</label>
+          <input type="text" id="loginUsername" name="username" class="form-control" placeholder="Enter your Login ID" autocomplete="username" required />
+        </div>
+        <div class="form-field">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" name="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+            <button type="button" class="toggle-pw-btn" id="togglePwBtn" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div class="auth-error hidden" id="loginError"></div>
+        <button type="submit" class="btn btn-primary auth-submit" id="loginSubmitBtn">Sign In Securely</button>
+      </form>
+      <div class="auth-footer-note">
+        Protected by session authentication &amp; encrypted storage
+        <div style="margin-top:8px">
+          Staff Member? <a href="/staff" style="color:var(--blue-700);font-weight:700;text-decoration:none">Open Staff Operations Portal →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell hidden" id="appShell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="brand-card">
+        <img src="/welmox-logo.jpg" alt="Welmox International Logo" class="brand-logo" />
+        <div class="brand-meta">
+          <span class="brand-subtitle">Finance &amp; Accounts Suite</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Main Navigation">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <span>Overview</span>
+        </button>
+
+        <button class="nav-item" data-view="position">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+          <span>1. Financial Position</span>
+        </button>
+
+        <button class="nav-item" data-view="orders">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+          </span>
+          <span>2. Pending Orders</span>
+        </button>
+
+        <button class="nav-item" data-view="expenses">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+          </span>
+          <span>3. Monthly Expenses</span>
+        </button>
+
+        <button class="nav-item" data-view="problems">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span>4. Problems &amp; Action Plan</span>
+        </button>
+
+        <button class="nav-item" data-view="report">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          </span>
+          <span>Meeting Report</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill" id="userPill">
+          <div>
+            <div class="user-pill-name" id="currentUserName">User</div>
+            <div class="user-pill-role" id="currentUserRole">Role</div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btnLogout" title="Sign out">Logout</button>
+        </div>
+        <div class="sidebar-section-label">Security &amp; Backup</div>
+        <div class="sidebar-btn-grid">
+          <button class="btn btn-soft btn-sm" id="btnSecurityModal" style="grid-column:1/-1">Security, Password &amp; Users</button>
+          <a href="/staff" class="btn btn-outline btn-sm" style="grid-column:1/-1;text-align:center;text-decoration:none">Staff Portal (/staff) →</a>
+          <button class="btn btn-soft btn-sm" id="btnLoadDemo" title="Populate sample numbers to preview">Load Demo</button>
+          <button class="btn btn-soft btn-sm" id="btnResetBlank" title="Reset all figures to zero">Reset ₹0</button>
+          <button class="btn btn-outline btn-sm" id="btnExportJson">Export JSON</button>
+          <button class="btn btn-outline btn-sm" id="btnExportCsv">Orders CSV</button>
+        </div>
+        <div class="sync-box" id="syncStatus">
+          <span class="sync-dot"></span>
+          <span id="syncText">Encrypted &amp; saved</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Executive Overview</h1>
+            <p class="motto-line">“From today onwards, every rupee and every order will be tracked.”</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline" id="quickAddTxBtn">+ Rupee Entry</button>
+          <button class="btn btn-primary" id="quickAddOrderBtn">+ New Order</button>
+          <button class="btn btn-soft" id="quickPrintBtn" title="Open printable meeting report">Print Report</button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="content">
+        <div class="security-alert hidden no-print" id="defaultPwBanner">
+          <span><strong>Security Reminder:</strong> You are using the initial setup password. Please set your own private Login ID &amp; Password now.</span>
+          <button class="btn btn-primary btn-sm" id="bannerChangePwBtn">Change Password</button>
+        </div>
+        <!-- VIEW 0: OVERVIEW -->
+        <section class="view active" id="view-overview">
+          <div class="kpi-grid" id="overviewKpis"></div>
+
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Financial Position Snapshot</h2>
+                  <p class="card-sub">Assets vs Liabilities &amp; Capital</p>
+                </div>
+                <button class="btn btn-link" data-goto="position">Manage →</button>
+              </div>
+              <div id="overviewPositionChart" class="chart-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Monthly Fixed Expenses</h2>
+                  <p class="card-sub" id="overviewExpenseSub">Current month breakdown</p>
+                </div>
+                <button class="btn btn-link" data-goto="expenses">Manage →</button>
+              </div>
+              <div id="overviewExpenseChart" class="chart-list"></div>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Pending Orders Summary</h2>
+                  <p class="card-sub">Orders awaiting production, dispatch, or payment</p>
+                </div>
+                <button class="btn btn-link" data-goto="orders">View All →</button>
+              </div>
+              <div id="overviewOrdersTable"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Priority Action Plan</h2>
+                  <p class="card-sub">Open finance &amp; account issues</p>
+                </div>
+                <button class="btn btn-link" data-goto="problems">View All →</button>
+              </div>
+              <div id="overviewProblemsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 1: CURRENT FINANCIAL POSITION -->
+        <section class="view" id="view-position">
+          <div class="kpi-grid kpi-grid-4" id="positionKpis"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>1. Current Financial Position</h2>
+                <p class="card-sub">Click any amount or note to update directly, or log a rupee transaction below.</p>
+              </div>
+              <button class="btn btn-primary" id="btnAddTx">+ Record Rupee Entry</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Account / Head</th>
+                    <th>Category</th>
+                    <th>Notes</th>
+                    <th class="num-col">Current Balance (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="positionTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Rupee Ledger (Daily Tracking)</h2>
+                <p class="card-sub">Every recorded inflow, outflow, and adjustment updates the account balance automatically.</p>
+              </div>
+              <div class="inline-filters">
+                <select id="txFilterAccount" class="input-sm">
+                  <option value="all">All Accounts</option>
+                </select>
+                <select id="txFilterType" class="input-sm">
+                  <option value="all">All Types</option>
+                  <option value="Inflow">Inflow (+)</option>
+                  <option value="Outflow">Outflow (-)</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Account</th>
+                    <th>Party / Purpose</th>
+                    <th>Notes</th>
+                    <th class="num-col">Amount (₹)</th>
+                    <th class="actions-col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="txTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: PENDING ORDERS REVIEW -->
+        <section class="view" id="view-orders">
+          <div class="kpi-grid kpi-grid-4" id="ordersKpis"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>2. Pending Orders Review</h2>
+                <p class="card-sub">Track every client order from advance received to production, dispatch, and final collection.</p>
+              </div>
+              <button class="btn btn-primary" id="btnAddOrder">+ Add Order</button>
+            </div>
+
+            <div class="toolbar">
+              <input type="search" id="orderSearch" class="input-search" placeholder="Search client name, order #, or notes..." />
+              <div class="inline-filters">
+                <select id="orderFilterProd" class="input-sm">
+                  <option value="all">Production: All</option>
+                  <option value="Not Started">Not Started</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Quality Check">Quality Check</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                <select id="orderFilterDisp" class="input-sm">
+                  <option value="all">Dispatch: All</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Packed">Packed</option>
+                  <option value="Dispatched">Dispatched</option>
+                  <option value="Delivered">Delivered</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Client Name</th>
+                    <th class="num-col">Order Value</th>
+                    <th class="num-col">Advance Received</th>
+                    <th class="num-col">Balance Pending</th>
+                    <th>Production Status</th>
+                    <th>Dispatch Status</th>
+                    <th class="actions-col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: MONTHLY FIXED EXPENSES -->
+        <section class="view" id="view-expenses">
+          <div class="kpi-grid kpi-grid-4" id="expensesKpis"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>3. Monthly Fixed Expenses</h2>
+                <p class="card-sub">Track monthly budgeted vs actual costs and mark bills Paid or Pending.</p>
+              </div>
+              <div class="inline-filters">
+                <label class="field-inline">
+                  <span>Month:</span>
+                  <input type="month" id="expenseMonthPicker" class="input-sm" />
+                </label>
+                <button class="btn btn-outline btn-sm" id="btnCopyPrevMonth" title="Copy budgeted amounts from active month">Add Custom Row</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Expense Category</th>
+                    <th class="num-col">Budgeted (₹)</th>
+                    <th class="num-col">Actual / Due (₹)</th>
+                    <th>Status</th>
+                    <th>Payment Mode</th>
+                    <th>Paid Date</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="expensesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: PROBLEMS & SOLUTIONS -->
+        <section class="view" id="view-problems">
+          <div class="kpi-grid kpi-grid-4" id="problemsKpis"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>4. Problems &amp; Solutions — Action Plan</h2>
+                <p class="card-sub">Document finance issues, practical solutions, action plans, and clear team responsibilities.</p>
+              </div>
+              <button class="btn btn-primary" id="btnAddProblem">+ Add Issue &amp; Action Plan</button>
+            </div>
+
+            <div class="toolbar">
+              <input type="search" id="problemSearch" class="input-search" placeholder="Search issue, solution, or owner..." />
+              <div class="inline-filters">
+                <select id="problemFilterStatus" class="input-sm">
+                  <option value="all">Status: All</option>
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+                <select id="problemFilterPriority" class="input-sm">
+                  <option value="all">Priority: All</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="problemsCards" class="problems-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: PRINTABLE MEETING REPORT -->
+        <section class="view" id="view-report">
+          <div class="report-actions no-print">
+            <button class="btn btn-primary" id="btnPrintReport">Print / Save PDF Report</button>
+          </div>
+          <div class="report-sheet" id="reportSheet"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Backdrop -->
+  <div class="modal-backdrop hidden no-print" id="modalBackdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container no-print" id="toastContainer"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
